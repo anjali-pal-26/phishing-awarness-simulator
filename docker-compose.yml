@@ -1,0 +1,14 @@
+services:
+  hookwise:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-change-me-to-a-long-random-string}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@hookwise.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@123}
+      SEED_DEMO_DATA: "true"
+    volumes:
+      - hookwise-data:/data
+volumes:
+  hookwise-data:
